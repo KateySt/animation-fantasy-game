@@ -1,35 +1,41 @@
 import { useEffect, useState } from "react";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import FirefliesWrapper from "./wrapper/FirefliesWrapper.tsx";
-import HeroSection from "./components/sections/HeroSection.tsx";
-import ModelSection from "./components/sections/ModelSection.tsx";
-import LoadingScreen from "./components/sections/LoadingScreen.tsx";
+
+import FirefliesWrapper from "./wrapper/FirefliesWrapper";
+import HeroSection from "./components/sections/HeroSection";
+import ModelSection from "./components/sections/ModelSection";
+import LoadingScreen from "./components/sections/LoadingScreen";
 
 function App() {
   const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
-    ScrollTrigger.refresh();
+    if (!isLoading) {
+      ScrollTrigger.refresh();
+      window.scrollTo({ top: 0, left: 0, behavior: "auto" });
+    }
+    document.body.style.overflow = isLoading ? "hidden" : "";
 
     return () => {
-      ScrollTrigger.getAll().forEach((trigger) => trigger.kill());
+      document.body.style.overflow = "";
     };
-  }, []);
-
-  if (isLoading) {
-    return (
-      <FirefliesWrapper>
-        <LoadingScreen onComplete={() => setIsLoading(false)} />
-      </FirefliesWrapper>
-    );
-  }
+  }, [isLoading]);
 
   return (
     <FirefliesWrapper>
-      <HeroSection />
-      <ModelSection />
+      {isLoading && <LoadingScreen onComplete={() => setIsLoading(false)} />}
+      <main
+        className={`
+          transition-opacity duration-700 ease-out
+          ${isLoading ? "opacity-0 pointer-events-none" : "opacity-100"}
+        `}
+      >
+        <HeroSection />
+        <ModelSection />
+      </main>
     </FirefliesWrapper>
   );
 }
 
 export default App;
+
