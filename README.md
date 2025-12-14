@@ -1,84 +1,131 @@
-# Front-End Developer Trial Task: Immersive Cinematic UI
+# Cinematic Scroll Experience
 
-## Objective
-Your goal is to showcase your ability to build a modern, non-standard, and interactive user interface. We want to see your problem-solving skills and your eye for detail in creating polished, engaging web experiences.
+A production-ready, cinematic scroll-driven web experience built with React, GSAP, and Tailwind CSS. This project recreates the immersive feel of high-end studio websites using creative 2D visual techniques instead of 3D models.
 
-## The Task
-Reproduce the core user interface and scroll-driven experience of this cinematic website:
-**[https://wakanda-forever-master.dogstudio-dev.co/zerolimits](https://wakanda-forever-master.dogstudio-dev.co/zerolimits)**
+## 🚀 Features
 
-Your solution should be as close as possible to the original in terms of layout, typography, and animations.
+- **Cinematic Hero Section**: Full-screen intro with scroll-driven parallax, fade, and blur effects
+- **Pinned Scroll Storytelling**: Multi-step narrative sections that pin and transition on scroll
+- **Multi-Layer Parallax**: Depth through layered parallax effects with animated backgrounds
+- **Canvas-Based Visuals**: Animated canvas replaces video for performant, scroll-synced visuals
+- **Smooth Performance**: Optimized with GSAP ScrollTrigger, proper React lifecycle management, and will-change hints
+- **Responsive Design**: Mobile-friendly with adaptive typography and touch-optimized interactions
 
-## The Creative Challenge (Replacing the 3D)
-The original site is built around a complex 3D animation. **You are not required to replicate the 3D model.**
+## 🛠️ Tech Stack
 
-Instead, we want you to creatively replace it with a solution that maintains the site's immersive and cinematic feel. This is where you can demonstrate your problem-solving skills. Some ideas include:
+- **Vite** - Fast build tool and dev server
+- **React 18** - Modern React with hooks
+- **TypeScript** - Type-safe development
+- **GSAP 3.12+** - Professional animation library
+- **ScrollTrigger** - Scroll-driven animations
+- **Tailwind CSS** - Utility-first styling
+- **Canvas API** - Custom animated visuals
 
-*   A high-quality, looping video background (AI-generated or stock).
-*   An abstract generative animation using CSS, Canvas, or WebGL (e.g., particles, shaders).
-*   A clever parallax effect with 2D image layers.
-*   Any other creative solution you think fits the aesthetic.
+## 📦 Installation
 
-## Key Areas to Focus On
+```bash
+# Install dependencies
+npm install
 
-*   **Scroll-driven Animations:** The synchronization of scrolling with element transitions (fade, move, scale) is the most critical aspect.
-*   **Layout & Typography:** Match the visual structure, font styles, and spacing.
-*   **Performance:** The experience should be smooth and responsive.
-*   **Overall Atmosphere:** Capture the "feel" of the original site.
+# Start development server
+npm run dev
 
-## Technical Requirements
+# Build for production
+npm run build
 
-*   You are free to use any modern front-end framework (React, Vue, Svelte) or vanilla JavaScript.
-*   Animation libraries like GSAP, Framer Motion, or ScrollTrigger are encouraged.
-*   The code must be your own.
+# Preview production build
+npm run preview
+```
 
-## Deliverables
+## 🏗️ Project Structure
 
-1.  **Source Code:** Commit all your final source code to this repository.
-2.  **Live Deployment:** Add the link to your live, deployed solution in the `report.md` file.
+```
+├── src/
+│   ├── components/
+│   │   ├── HeroSection.tsx       # Full-screen cinematic intro
+│   │   ├── PinnedSection.tsx     # Scroll-pinned storytelling
+│   │   ├── ParallaxSection.tsx   # Multi-layer parallax effects
+│   │   └── VideoSection.tsx      # Canvas-based animated visuals
+│   ├── utils/
+│   │   └── gsapConfig.ts         # GSAP configuration and utilities
+│   ├── App.tsx                   # Main app component
+│   ├── main.tsx                  # React entry point
+│   └── index.css                 # Global styles and Tailwind
+├── index.html
+├── package.json
+├── vite.config.ts
+├── tailwind.config.js
+└── tsconfig.json
+```
 
-### Video Walkthrough
+## 🎨 Key Components
 
-The video walkthrough is a crucial part of your submission. It's your opportunity to showcase not just the final product, but also your thought process, problem-solving skills, and technical decisions. Think of it as a brief presentation to our team.
+### HeroSection
+- Initial load animations with staggered text reveals
+- Scroll-driven parallax title movement
+- Background blur and scale effects
+- Animated particle effects
 
----
+### PinnedSection
+- Four-step scroll-pinned narrative
+- Smooth transitions between story steps
+- Dynamic background color transitions
+- Progress indicators
 
-#### Guidelines & Tools
+### ParallaxSection
+- Multiple parallax layers with different speeds
+- Animated gradient backgrounds
+- Geometric patterns and particle effects
+- Sticky content with scroll-driven reveals
 
-  **Length:** Please keep the video concise, around **3-5 minutes with your voice explanations of the process**.
-  **Recording Software:** You can use any screen recording tool you are comfortable with. Free and popular options include **OBS Studio**, **Bandicam**, **Loom**, or the built-in recorders in Windows (Win+G) and macOS (Cmd+Shift+5).
-  **Video Hosting:** Please provide shared access to the video link on Google Drive.
-    > ❗ **Important:** Please do not send the video file as an email attachment. You must commit it to your repository.
-  **Focus:** We value clarity and substance over production quality. A simple screen recording with clear audio is perfect.
+### VideoSection
+- Canvas-based animated background (replaces video)
+- HSL color cycling gradients
+- Animated particles and wave effects
+- Scroll-synced blur and scale effects
 
----
+## ⚡ Performance Optimizations
 
-#### What to Cover in Your Video
+- **GSAP Context**: Proper cleanup with `gsap.context()` to prevent memory leaks
+- **Will-Change Hints**: Strategic use of `will-change` for transform and opacity
+- **ScrollTrigger Scrub**: Smooth, performant scroll-driven animations
+- **Canvas Optimization**: Efficient canvas rendering with requestAnimationFrame
+- **Mobile Considerations**: Touch-friendly interactions and responsive breakpoints
 
-Please structure your walkthrough to cover the following points:
+## 🎯 Design Philosophy
 
-1.  **Project Demonstration (The "What")**
-    *   Start with a brief tour of the finished project.
-    *   Show the main features in action and demonstrate that the core requirements of the task have been met.
-    *   Walk us through the primary user flow or interaction path.
+This project demonstrates:
+- **Cinematic storytelling** through scroll-driven narratives
+- **Creative 2D solutions** that match 3D visual impact
+- **Production-ready code** with proper TypeScript types and React patterns
+- **Performance-first** approach with optimized animations
+- **Scalable architecture** for easy extension and customization
 
-2.  **Approach & Architecture (The "Why")**
-    *   Briefly explain your interpretation of the task's main challenge.
-    *   Describe the overall architecture or approach you took and, most importantly, **why you chose it**. (e.g., Why did you structure your code this way? What was your strategy for the most complex part?).
+## 📝 Customization
 
-3.  **Technical Highlights (The "How")**
-    *   Highlight 1-2 key technical decisions you made. You don't need to explain your entire codebase.
-    *   **Good topics to mention:**
-        *   Your choice of a key library, framework, or technology and the reason behind it.
-        *   A design pattern or code structure you implemented (e.g., component architecture, state management, API design).
-        *   How you solved a specific technical problem, like performance optimization, data handling, or a complex algorithm.
-    *   Feel free to show a specific code snippet you are proud of and briefly explain its purpose.
+### Colors
+Edit `tailwind.config.js` to customize the color palette.
 
-4.  **AI Tool Usage**
-    *   Please state whether you used AI tools (e.g., GitHub Copilot, ChatGPT) while working on the project.
-    *   If you did, briefly mention which tools you used and for what purpose (e.g., "for generating boilerplate code," "for brainstorming solutions," or "for debugging a specific issue").
+### Animation Timing
+Adjust durations and easings in `src/utils/gsapConfig.ts`.
 
-5.  **Reflection (Optional but Encouraged)**
-    *   Briefly mention any potential limitations of your current solution or what you would improve or add if you had more time. This demonstrates foresight and a good understanding of trade-offs.
+### Content
+Modify story steps in `PinnedSection.tsx` and text content in each component.
 
-We are excited to see your interpretation and how you tackle the challenge.
+### Canvas Effects
+Customize the animated visuals in `VideoSection.tsx` by modifying the canvas drawing code.
+
+## 🌐 Browser Support
+
+- Chrome/Edge (latest)
+- Firefox (latest)
+- Safari (latest)
+- Mobile browsers (iOS Safari, Chrome Mobile)
+
+## 📄 License
+
+This project is created for demonstration purposes. Feel free to use and modify as needed.
+
+## 🙏 Credits
+
+Inspired by high-end cinematic web experiences and built with modern web technologies.
