@@ -16,6 +16,7 @@ export const ChibiMage = () => {
 
   const curve = useRef(
     new THREE.CatmullRomCurve3([
+      new THREE.Vector3(-6, 0.1, -2),
       new THREE.Vector3(-5, 0.1, -2),
       new THREE.Vector3(-3.5, 0.1, -1.2),
       new THREE.Vector3(-2, 0.1, -0.5),
